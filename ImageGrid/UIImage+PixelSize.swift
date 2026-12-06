@@ -2,6 +2,8 @@
 //  UIImage+PixelSize.swift
 //  ImageGrid
 //
+//  Created by Stuart Rankin on 12/5/26.
+//
 
 import UIKit
 

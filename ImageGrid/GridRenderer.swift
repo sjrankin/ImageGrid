@@ -2,6 +2,8 @@
 //  GridRenderer.swift
 //  ImageGrid
 //
+//  Created by Stuart Rankin on 12/5/26.
+//
 
 import SwiftUI
 import UIKit

@@ -47,7 +47,7 @@ struct ContentView: View
         .padding(.bottom)
         .onAppear
         {
-            if let SavedColor = ColorStorage.Decode(StoredGridColor)
+            if let SavedColor = Color(StoredString: StoredGridColor)
             {
                 GridColor = SavedColor
             }
@@ -55,7 +55,7 @@ struct ContentView: View
         .onChange(of: GridColor)
         {
             newColor in
-            StoredGridColor = ColorStorage.Encode(newColor)
+            StoredGridColor = newColor.StoredString
         }
         //Removes the banner after a moment. A new save cancels the earlier wait.
         .task(id: ShowSavedBanner)
