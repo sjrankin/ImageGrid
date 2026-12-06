@@ -79,7 +79,7 @@ struct ControlsView: View
                     .aspectRatio(contentMode: .fit)
                     .frame(width: 10.0)
                 Slider(value: $GapSize,
-                       in: 32...128,
+                       in: 64...1024,
                        step: 1)
                 Image(systemName: "photo")
                     .resizable()

@@ -20,15 +20,9 @@ struct GridedImageView: View
         {
             if let TheImage = LoadedImage
             {
-                Image(uiImage: TheImage)
-                    .resizable()
-                    .scaledToFit()
-                    .overlay
-                    {
-                        GridOverlay(ImageSize: TheImage.PixelSize,
-                                    GapSize: GapSize,
-                                    GridColor: GridColor)
-                    }
+                ZoomableImageView(TheImage: TheImage,
+                                  GapSize: GapSize,
+                                  GridColor: GridColor)
             }
             else
             {
