@@ -13,7 +13,6 @@ struct ContentView: View
     @State private var SourceImage: UIImage?
     @State private var GridColor: Color = .white.opacity(0)
     @AppStorage("GapSize") private var GapSize: Double = 32.0
-    //Color can't be used with AppStorage directly, so it is kept as a string.
     @AppStorage("GridColor") private var StoredGridColor = ""
     @State private var ShowSavedBanner = false
     
@@ -57,7 +56,6 @@ struct ContentView: View
             newColor in
             StoredGridColor = newColor.StoredString
         }
-        //Removes the banner after a moment. A new save cancels the earlier wait.
         .task(id: ShowSavedBanner)
         {
             guard ShowSavedBanner else

@@ -48,7 +48,6 @@ struct GridedImageView: View
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background
         {
-            //Dark gray. Using a view here keeps it out from under the status bar.
             Color(white: 0.25)
         }
     }

@@ -10,8 +10,7 @@ import UIKit
 
 /// A scroll view showing an image and its grid. Pinching zooms both together, and
 /// double tapping returns them to the size that fits the view.
-///
-/// UIKit is used because SwiftUI's pinch gesture on iPadOS 16 does not report where
+/// UIKit is used because SwiftUI's pinch gesture on iPadOS 16 (required version) does not report where
 /// the fingers are, so it can't zoom about that point.
 final class ZoomingImageScrollView: UIScrollView, UIScrollViewDelegate
 {
@@ -142,6 +141,7 @@ final class ZoomingImageScrollView: UIScrollView, UIScrollViewDelegate
                                      y: max(contentSize.height, bounds.height) / 2.0)
     }
 
+    /// Revert zoom level to original state.
     @objc private func ResetZoom()
     {
         setZoomScale(1.0, animated: true)

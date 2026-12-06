@@ -73,6 +73,7 @@ struct ControlsView: View
             HStack
             {
                 Text("\(Int(GapSize))")
+                    .monospaced()
                     .padding(.trailing)
                 Image(systemName: "photo")
                     .resizable()

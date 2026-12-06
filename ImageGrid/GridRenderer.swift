@@ -17,8 +17,7 @@ nonisolated enum GridRenderer
     ///   - TheImage: The original image.
     ///   - GapSize: The distance between lines in pixels.
     ///   - GridColor: The color of the lines.
-    @concurrent
-    static func Render(_ TheImage: UIImage, GapSize: Double, GridColor: Color) async -> UIImage
+    @concurrent static func Render(_ TheImage: UIImage, GapSize: Double, GridColor: Color) async -> UIImage
     {
         let PixelSize = TheImage.PixelSize
         let Format = UIGraphicsImageRendererFormat()
