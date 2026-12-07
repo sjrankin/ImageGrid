@@ -13,6 +13,8 @@ struct GridedImageView: View
     let LoadedImage: UIImage?
     let GapSize: Double
     let GridColor: Color
+    let Target: TargetSize?
+    @Binding var SelectedCell: GridCell?
     
     var body: some View
     {
@@ -22,7 +24,9 @@ struct GridedImageView: View
             {
                 ZoomableImageView(TheImage: TheImage,
                                   GapSize: GapSize,
-                                  GridColor: GridColor)
+                                  GridColor: GridColor,
+                                  Measure: Target?.Measure(ImageSize: TheImage.PixelSize),
+                                  SelectedCell: $SelectedCell)
             }
             else
             {

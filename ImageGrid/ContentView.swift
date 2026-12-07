@@ -15,6 +15,8 @@ struct ContentView: View
     @AppStorage("GapSize") private var GapSize: Double = 32.0
     @AppStorage("GridColor") private var StoredGridColor = ""
     @State private var ShowSavedBanner = false
+    @State private var PaperTarget: TargetSize?
+    @State private var SelectedCell: GridCell?
     
     var body: some View
     {
@@ -22,8 +24,10 @@ struct ContentView: View
         {
             GridedImageView(LoadedImage: SourceImage,
                             GapSize: GapSize,
-                            GridColor: GridColor)
-                .overlay(alignment: .bottom)
+                            GridColor: GridColor,
+                            Target: PaperTarget,
+                            SelectedCell: $SelectedCell)
+                .overlay(alignment: .top)
                 {
                     ZStack
                     {
@@ -40,8 +44,10 @@ struct ContentView: View
             ControlsView(SelectedImage: $SourceImage,
                          GridColor: $GridColor,
                          GapSize: $GapSize,
-                         ShowSavedBanner: $ShowSavedBanner)
-                .frame(height: 80)
+                         ShowSavedBanner: $ShowSavedBanner,
+                         Target: $PaperTarget,
+                         SelectedCell: SelectedCell)
+                .frame(height: 100)
         }
         .padding(.bottom)
         .onAppear
@@ -50,6 +56,11 @@ struct ContentView: View
             {
                 GridColor = SavedColor
             }
+        }
+        .onChange(of: SourceImage)
+        {
+            _ in
+            SelectedCell = nil
         }
         .onChange(of: GridColor)
         {
