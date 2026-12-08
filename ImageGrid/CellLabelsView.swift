@@ -22,7 +22,7 @@ final class CellLabelsView: UIView
     private var GapSize: Double = 0.0
     
     /// Labels are not drawn when they would be smaller than this.
-    private static let SmallestFontSize: CGFloat = 6.0
+    private static let SmallestFontSize: CGFloat = 4.0
     private static let LargestFontSize: CGFloat = 28.0
     /// The text in a whole box takes up at most this much of the box's width.
     private static let WholeBoxTextShare: CGFloat = 0.4

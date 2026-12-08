@@ -17,6 +17,10 @@ struct TargetSize: Equatable
     var IsLandscape = false
     /// The border left on each side of the paper, as a percentage of the paper's size.
     var BorderPercent = 10.0
+    /// Whether each grid square shows its length.
+    var ShowDimensions = true
+    /// Whether tick marks, one for each unit or part of one, are drawn along the grid lines.
+    var ShowTicks = false
     
     /// The largest border allowed. Two borders must always leave room for the drawing.
     static let LargestBorderPercent = 45.0

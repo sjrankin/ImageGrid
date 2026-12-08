@@ -25,12 +25,16 @@ final class ZoomingImageScrollView: UIScrollView, UIScrollViewDelegate
     private let ContentView = UIView()
     private let ImageView = UIImageView()
     private let GridLayer = CAShapeLayer()
+    /// Tick marks along the grid lines.
+    private let TickLayer = CAShapeLayer()
     /// Sits over the visible part of the scroll view and labels each grid box.
     private let CellLabels = CellLabelsView()
 
     private var GapSize: Double = 0.0
     private var GridColor: UIColor = .clear
     private var Measure: CellMeasure?
+    private var ShowDimensions = true
+    private var ShowTicks = false
     private var SelectedCell: GridCell?
     /// Called with the cell the user tapped, or nil if the tap was outside the image.
     var OnSelect: ((GridCell?) -> Void)?
@@ -45,8 +49,10 @@ final class ZoomingImageScrollView: UIScrollView, UIScrollViewDelegate
         showsVerticalScrollIndicator = false
         contentInsetAdjustmentBehavior = .never
         GridLayer.fillColor = nil
+        TickLayer.fillColor = nil
         ContentView.addSubview(ImageView)
         ContentView.layer.addSublayer(GridLayer)
+        ContentView.layer.addSublayer(TickLayer)
         addSubview(ContentView)
         addSubview(CellLabels)
         let DoubleTap = UITapGestureRecognizer(target: self, action: #selector(ResetZoom))
@@ -68,13 +74,17 @@ final class ZoomingImageScrollView: UIScrollView, UIScrollViewDelegate
     ///   - GapSize: The distance between grid lines in image pixels.
     ///   - GridColor: The color of the grid lines.
     ///   - Measure: Gives the lengths drawn in the grid boxes, or nil for none.
+    ///   - ShowDimensions: Whether the lengths are written in the grid boxes.
+    ///   - ShowTicks: Whether tick marks are drawn along the grid lines.
     ///   - SelectedCell: The cell to tint, or nil for none.
     func Show(_ TheImage: UIImage, GapSize: Double, GridColor: Color, Measure: CellMeasure?,
-              SelectedCell: GridCell?)
+              ShowDimensions: Bool, ShowTicks: Bool, SelectedCell: GridCell?)
     {
         self.GapSize = GapSize
         self.GridColor = UIColor(GridColor)
         self.Measure = Measure
+        self.ShowDimensions = ShowDimensions
+        self.ShowTicks = ShowTicks
         self.SelectedCell = SelectedCell
         if ImageView.image !== TheImage
         {
@@ -147,6 +157,17 @@ final class ZoomingImageScrollView: UIScrollView, UIScrollViewDelegate
         GridLayer.path = GridGeometry.Lines(in: PixelSize, Gap: GapSize).applying(Scaling).cgPath
         GridLayer.strokeColor = GridColor.cgColor
         GridLayer.lineWidth = GridGeometry.LineWidth(for: PixelSize) * PointsPerPixel
+        TickLayer.frame = ContentView.bounds
+        if ShowTicks, let Measure
+        {
+            TickLayer.path = Measure.TickPath(in: PixelSize, Gap: CGFloat(GapSize)).applying(Scaling).cgPath
+        }
+        else
+        {
+            TickLayer.path = nil
+        }
+        TickLayer.strokeColor = GridColor.cgColor
+        TickLayer.lineWidth = GridGeometry.LineWidth(for: PixelSize) * PointsPerPixel
         CATransaction.commit()
     }
 
@@ -155,7 +176,7 @@ final class ZoomingImageScrollView: UIScrollView, UIScrollViewDelegate
     {
         CellLabels.frame = bounds
         let ImageRect = ContentView.frame.offsetBy(dx: -contentOffset.x, dy: -contentOffset.y)
-        CellLabels.Configure(Measure: Measure,
+        CellLabels.Configure(Measure: ShowDimensions ? Measure : nil,
                              Color: GridColor,
                              ImageRect: ImageRect,
                              PixelSize: ImageView.image?.PixelSize ?? .zero,

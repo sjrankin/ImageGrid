@@ -37,6 +37,19 @@ enum PaperUnit: String, CaseIterable, Identifiable
         }
     }
     
+    /// How many parts tick marks divide each grid square into: eighths for inches, tenths for
+    /// the metric units. It is even, so the middle of a square has a mark.
+    var TickDivisions: Int
+    {
+        switch self
+        {
+            case .Inches:
+                return 8
+            case .Millimeters, .Centimeters:
+                return 10
+        }
+    }
+    
     /// The short form shown beside a measurement.
     var Abbreviation: String
     {

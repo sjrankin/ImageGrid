@@ -26,6 +26,8 @@ struct GridedImageView: View
                                   GapSize: GapSize,
                                   GridColor: GridColor,
                                   Measure: Target?.Measure(ImageSize: TheImage.PixelSize),
+                                  ShowDimensions: Target?.ShowDimensions ?? true,
+                                  ShowTicks: Target?.ShowTicks ?? false,
                                   SelectedCell: $SelectedCell)
             }
             else

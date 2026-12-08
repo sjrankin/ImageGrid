@@ -15,6 +15,8 @@ struct ZoomableImageView: UIViewRepresentable
     let GapSize: Double
     let GridColor: Color
     let Measure: CellMeasure?
+    let ShowDimensions: Bool
+    let ShowTicks: Bool
     @Binding var SelectedCell: GridCell?
 
     func makeUIView(context: Context) -> ZoomingImageScrollView
@@ -30,6 +32,6 @@ struct ZoomableImageView: UIViewRepresentable
             SelectedCell.wrappedValue = Cell
         }
         TheView.Show(TheImage, GapSize: GapSize, GridColor: GridColor, Measure: Measure,
-                     SelectedCell: SelectedCell)
+                     ShowDimensions: ShowDimensions, ShowTicks: ShowTicks, SelectedCell: SelectedCell)
     }
 }

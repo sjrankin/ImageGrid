@@ -115,6 +115,19 @@ struct TargetSizeSheet: View
                 }
                 Section
                 {
+                    Toggle("Show Dimensions", isOn: $Draft.ShowDimensions)
+                    Toggle("Show Tick Marks", isOn: $Draft.ShowTicks)
+                }
+                header:
+                {
+                    Text("Grid")
+                }
+                footer:
+                {
+                    Text("Dimensions are the lengths written in each square. Tick marks divide every square evenly (into eighths for inches, tenths for metric), with a longer mark at the middle, so you can read a position within a square and its distance from the edge.")
+                }
+                Section
+                {
                     Button("Clear Size", role: .destructive)
                     {
                         Target = nil
