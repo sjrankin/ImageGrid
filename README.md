@@ -44,6 +44,7 @@ The largest area in the app (with a dark gray background) is where the image wil
 Here is a short video of ImageGrid running on iPad hardware.
 
 https://github.com/user-attachments/assets/39215c81-2de6-422a-9adc-64e639553d30
+
 Video created on a fourth generation iPad Pro.
 
 
